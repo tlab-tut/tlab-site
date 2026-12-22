@@ -35,6 +35,10 @@
             {% if page.url == item.ja %}{% assign switch_url = item.en %}{% endif %}
           {% endif %}
         {% endfor %}
+        {% unless is_en %}
+          {% assign counterpart = site.pages | where: "lang", "en" | where: "translation_url", page.url | first %}
+          {% if counterpart %}{% assign switch_url = counterpart.url %}{% endif %}
+        {% endunless %}
         {% if page.translation_url %}{% assign switch_url = page.translation_url %}{% endif %}
         {% if is_en %}
           <a class="page-link" href="{{ switch_url | relative_url }}" lang="ja" hreflang="ja">日本語</a>
