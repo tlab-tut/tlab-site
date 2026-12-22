@@ -1,3 +1,30 @@
+- title: 車体速度に連動した経路進行度の更新を用いるモデル予測制御に基づく経路追従手法
+  authors: 小西洸生， 高橋淳二
+  venue: 第27回計測自動制御学会システムインテグレーション部門講演会（SI2026）
+  year: 2026
+  month: 12
+  category: domestic
+  presentation_type: poster
+  award: false
+  language: ja
+- title: 軽量な3Dワイヤフレーム地図を用いたOptimized-VGMによるオンボードリアルタイムVisual Localization
+  authors: 利根川涼， 高橋淳二
+  venue: 第27回計測自動制御学会システムインテグレーション部門講演会（SI2026）
+  year: 2026
+  month: 12
+  category: domestic
+  presentation_type: poster
+  award: false
+  language: ja
+- title: 3D Gaussian SplattingによるVisual-Geometric Matching用テンプレート画像の生成
+  authors: 川田貴優， 高橋淳二
+  venue: 第27回計測自動制御学会システムインテグレーション部門講演会（SI2026）
+  year: 2026
+  month: 12
+  category: domestic
+  presentation_type: poster
+  award: false
+  language: ja
 - title: 設置物の線分特徴照合と視野内保持制御を利用したロボット自己位置推定
   authors: Stanley Susantyo， 高橋淳二
   venue: 計測自動制御学会計測部門スマートセンシングシステム部会研究発表会
