@@ -34,7 +34,7 @@ permalink: /research/
   {% endif %}
   <div class="research-card {% unless ready_vgm %}disabled{% endunless %}">
     {% unless ready_vgm %}<span class="card-arrow">準備中</span>{% else %}<span class="card-arrow">→</span>{% endunless %}
-    <img src="{{ '/assets/images/research/vmg_flow2025.png' | relative_url }}" alt="VGM localization">
+    <img src="{{ '/assets/vmg_flow2025.png' | relative_url }}" alt="VGM localization">
     <h3>VGM の高度化</h3>
     <p>
       Ceiling-VGM、Panorama-VGMなどの派生を展開し、NDT融合や最適化統合に取り組んでいます。
@@ -163,7 +163,7 @@ permalink: /research/
   {% endif %}
   <div class="research-card {% unless ready_autonomy %}disabled{% endunless %}">
     {% unless ready_autonomy %}<span class="card-arrow">準備中</span>{% else %}<span class="card-arrow">→</span>{% endunless %}
-    <img src="{{ '/assets/images/research/under_construction.png' | relative_url }}" alt="Autonomy">
+    <img src="{{ '/assets/images/research/autonomy.svg' | relative_url }}" alt="Autonomy">
     <h3>自律システム</h3>
     <p>
       情報と行為の関係から自律性を理論的に探究します。

@@ -1,9 +1,11 @@
+{% assign is_en = false %}
+{% if page.lang == 'en' or page.url contains '/en/' %}{% assign is_en = true %}{% endif %}
 <header class="site-header" role="banner">
   <div class="wrapper">
 
     <!-- サイトタイトル（テーマ minima と互換の書き方） -->
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">
-      {{ site.title | escape }}
+    <a class="site-title" rel="author" href="{% if is_en %}{{ "/en/" | relative_url }}{% else %}{{ "/" | relative_url }}{% endif %}">
+      {% if is_en %}{{ site.lab.en_name | escape }}{% else %}{{ site.title | escape }}{% endif %}
     </a>
 
     <nav class="site-nav">
@@ -22,66 +24,23 @@
       </label>
 
       <div class="trigger">
-        {%- comment -%}
-        英語ページかどうかを URL で判定
-        {%- endcomment -%}
-        {% assign is_en = false %}
-        {% if page.url contains '/en/' %}
-          {% assign is_en = true %}
+        {% assign switch_url = '/' %}
+        {% if is_en %}{% assign switch_url = '/' %}{% else %}{% assign switch_url = '/en/' %}{% endif %}
+        {% for item in site.data.navigation %}
+          {% if is_en %}
+            <a class="page-link" href="{{ item.en | relative_url }}"{% if page.url == item.en %} aria-current="page"{% endif %}>{{ item.label_en }}</a>
+            {% if page.url == item.en %}{% assign switch_url = item.ja %}{% endif %}
+          {% else %}
+            <a class="page-link" href="{{ item.ja | relative_url }}"{% if page.url == item.ja %} aria-current="page"{% endif %}>{{ item.label_ja }}</a>
+            {% if page.url == item.ja %}{% assign switch_url = item.en %}{% endif %}
+          {% endif %}
+        {% endfor %}
+        {% if page.translation_url %}{% assign switch_url = page.translation_url %}{% endif %}
+        {% if is_en %}
+          <a class="page-link" href="{{ switch_url | relative_url }}" lang="ja" hreflang="ja">日本語</a>
+        {% else %}
+          <a class="page-link" href="{{ switch_url | relative_url }}" lang="en" hreflang="en">English</a>
         {% endif %}
-
-        {%- if is_en -%}
-          <!-- {# ------------ 英語メニュー ------------ #} -->
-          <a class="page-link" href="{{ "/en/" | relative_url }}">
-            Takahashi Group (T-lab)
-          </a>
-          <a class="page-link" href="{{ "/en/research/" | relative_url }}">
-            Research
-          </a>
-          <a class="page-link" href="{{ "/en/publications/" | relative_url }}">
-            Publications
-          </a>
-          <a class="page-link" href="{{ "/en/members/" | relative_url }}">
-            Members
-          </a>
-          <a class="page-link" href="{{ "/en/access/" | relative_url }}">
-            Access
-          </a>
-          <a class="page-link" href="{{ "/en/contact/" | relative_url }}">
-            Contact
-          </a>
-          <!-- 日本語トップへの切り替えリンク（小さめ） -->
-          <a class="page-link" href="{{ "/" | relative_url }}">
-            日本語
-          </a>
-        {%- else -%}
-          <!-- {# ------------ 日本語メニュー ------------ #} -->
-          <a class="page-link" href="{{ "/" | relative_url }}">
-            ホーム
-          </a>
-          <a class="page-link" href="{{ "/research/" | relative_url }}">
-            研究テーマ
-          </a>
-          <a class="page-link" href="{{ "/publications/" | relative_url }}">
-            研究業績
-          </a>
-          <a class="page-link" href="{{ "/presentations/" | relative_url }}">
-            発表
-          </a>
-          <a class="page-link" href="{{ "/members/" | relative_url }}">
-            メンバー
-          </a>
-          <a class="page-link" href="{{ "/access/" | relative_url }}">
-            アクセス
-          </a>
-          <a class="page-link" href="{{ "/contact/" | relative_url }}">
-            お問い合わせ
-          </a>
-          <!-- 英語トップへの切り替えリンク（小さめ） -->
-          <a class="page-link" href="{{ "/en/" | relative_url }}">
-            English
-          </a>
-        {%- endif -%}
       </div>
     </nav>
 

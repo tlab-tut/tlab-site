@@ -21,7 +21,8 @@ header_pages:
   - en/index.md
   - en/research.md
   - en/publications.md
-  - en/members.md
+  - en/members/index.md
+  - en/presentations.md
   - en/access.md
   - en/contact.md
 
@@ -46,3 +47,9 @@ google_analytics: ""
 collections:
   members:
     output: true
+# English pages inherit an English document language.
+defaults:
+  - scope:
+      path: "en"
+    values:
+      lang: en
