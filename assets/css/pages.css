@@ -120,9 +120,3 @@
   }
 
 }
-
-/* Keep research illustrations within the available width on small screens. */
-.research-detail img {
-  max-width: 100%;
-  height: auto;
-}
