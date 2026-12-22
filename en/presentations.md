@@ -5,7 +5,7 @@ lang: en
 permalink: /en/presentations/
 ---
 
-<p>This page lists the same presentations as the Japanese site. Japanese titles, author names, and conference names are retained until their English translations are available.</p>
+<p>This page lists the same presentations as the Japanese site. Japanese-language presentation records are shown in their original language.</p>
 
 {% assign pres = site.data.presentations %}
 

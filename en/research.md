@@ -18,7 +18,7 @@ permalink: /en/research/
     {% unless ready_factory %}<span class="card-arrow">Coming soon</span>{% else %}<span class="card-arrow">→</span>{% endunless %}
     <img src="{{ '/assets/images/research/SCANinHamanaE.png' | relative_url }}" alt="Factory AMR">
     <h3>Autonomous Mobile Robots for Reconfigurable Factories</h3>
-    <small>Details in Japanese</small>
+    <p><small>Details in Japanese</small></p>
     <p>
       We use VGM localization to automate material transport in factories where equipment layouts change frequently.
     </p>
@@ -40,7 +40,7 @@ permalink: /en/research/
     {% unless ready_vgm %}<span class="card-arrow">Coming soon</span>{% else %}<span class="card-arrow">→</span>{% endunless %}
     <img src="{{ '/assets/vmg_flow2025.png' | relative_url }}" alt="VGM localization">
     <h3>Advancing VGM Localization</h3>
-    <small>Details in Japanese</small>
+    <p><small>Details in Japanese</small></p>
     <p>
       We develop variants such as Ceiling-VGM and Panorama-VGM, integrating NDT and optimization to improve localization.
     </p>

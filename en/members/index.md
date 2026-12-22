@@ -5,7 +5,7 @@ permalink: /en/members/
 lang: en
 ---
 
-<p>Member profiles are currently available in Japanese. Names use the English spelling recorded in each profile; where none is recorded, the Japanese name is shown.</p>
+<p>Member profiles are currently available in Japanese.</p>
 
 {% assign members = site.pages | where: "layout", "member" %}
 {% assign roles = "faculty,postdoc,doctoral,master,undergrad,alumni" | split: "," %}
