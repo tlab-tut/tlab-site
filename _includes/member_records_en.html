@@ -1,0 +1,46 @@
+{% capture publications %}
+  {% assign pubs = site.data.publications | sort: "year" | reverse %}
+  {% for pub in pubs %}
+    {% assign authors = pub.authors | downcase %}
+    {% for key in member.author_key %}
+      {% assign key_down = key | downcase %}
+      {% if authors contains key_down %}
+        <li class="publication-item">{{ pub.authors }}, “{{ pub.title }},” {{ pub.venue }}, {{ pub.year }}.{% if pub.doi %} <a href="{{ pub.doi }}">DOI</a>{% endif %}</li>
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endcapture %}
+{% assign publications = publications | strip %}
+{% if publications != '' %}
+<section>
+  <h2>Publications</h2>
+  <p>Bibliographic details are shown in their original language.</p>
+  <ul>{{ publications }}</ul>
+</section>
+{% endif %}
+
+{% capture presentations %}
+  {% assign years = site.data.presentations | map: "year" | uniq | sort | reverse %}
+  {% for y in years %}
+    {% assign yearly = site.data.presentations | where: "year", y %}
+    {% for pres in yearly %}
+      {% assign authors = pres.authors | downcase %}
+      {% for key in member.author_key %}
+        {% assign key_down = key | downcase %}
+        {% if authors contains key_down %}
+          <li class="publication-item">{{ pres.authors }}, “{{ pres.title }},” {{ pres.venue }}, {{ pres.year }}.{% if pres.month %}{{ pres.month }}.{% endif %}{% if pres.pages %} pp.{{ pres.pages }}.{% endif %}{% if pres.doi %} <a href="{{ pres.doi }}">DOI</a>{% endif %}</li>
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% endfor %}
+{% endcapture %}
+{% assign presentations = presentations | strip %}
+{% if presentations != '' %}
+<section>
+  <h2>Presentations</h2>
+  <p>Presentation records are shown in their original language.</p>
+  <ul>{{ presentations }}</ul>
+</section>
+{% endif %}

@@ -5,8 +5,6 @@ permalink: /en/members/
 lang: en
 ---
 
-<p>Member profiles are currently available in Japanese.</p>
-
 {% assign members = site.pages | where: "layout", "member" %}
 {% assign roles = "faculty,postdoc,doctoral,master,undergrad,alumni" | split: "," %}
 {% for r in roles %}
@@ -16,13 +14,13 @@ lang: en
 <div class="member-grid">
   {% for m in group %}
   {% assign english_name = m.name_en | strip %}
+  {% assign profile = site.pages | where: "layout", "member_en" | where: "source_member", m.id | first %}
   <div class="member-card">
-    <a href="{{ m.url | relative_url }}" hreflang="ja">
+    <a href="{{ profile.url | default: m.url | relative_url }}">
       <img src="{{ m.image_thumb | relative_url }}" alt="{% if english_name != '' %}{{ english_name | escape }}{% else %}{{ m.name_ja | escape }}{% endif %}">
       <h3>{% if english_name != '' %}{{ english_name }}{% else %}<span lang="ja">{{ m.name_ja }}</span>{% endif %}</h3>
     </a>
     {% if m.position %}<p>{% case m.position %}{% when "准教授" %}Associate Professor{% when "教授" %}Professor{% when "researcher" %}Researcher{% else %}{{ m.position }}{% endcase %}</p>{% endif %}
-    <small>Profile in Japanese</small>
   </div>
   {% endfor %}
 </div>

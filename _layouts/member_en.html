@@ -1,0 +1,48 @@
+---
+layout: page
+---
+{% assign member = site.pages | where: "layout", "member" | where: "url", page.translation_url | first %}
+{% assign english_name = member.name_en | strip %}
+{% assign profile_name = english_name | default: member.name_ja %}
+
+<p><a href="{{ '/en/members/' | relative_url }}">← Members</a></p>
+<div class="member-profile">
+  {% capture gallery %}
+    {% if member.gallery_count %}
+      {% for i in (1..member.gallery_count) %}
+        {% assign gallery_path = '/assets/images/members/' | append: member.id | append: '_gallery/' | append: member.id | append: i | append: '.png' %}
+        {% assign image_file = site.static_files | where: "path", gallery_path | first %}
+        {% if image_file %}<img src="{{ gallery_path | relative_url }}" alt="{{ profile_name | escape }} — photo {{ i }}">{% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endcapture %}
+  {% assign gallery = gallery | strip %}
+  {% if gallery != '' %}
+  <div class="member-gallery">{{ gallery }}</div>
+  {% else %}
+    {% assign portrait = site.static_files | where: "path", member.image_thumb | first %}
+    {% if portrait %}<div class="member-gallery"><img src="{{ member.image_thumb | relative_url }}" alt="{{ profile_name | escape }}"></div>{% endif %}
+  {% endif %}
+
+  <h1{% if english_name == '' %} lang="ja"{% endif %}>{{ profile_name }}</h1>
+  <p>{% case member.position %}{% when "准教授" %}Associate Professor{% when "教授" %}Professor{% when "researcher" %}Researcher{% else %}{{ member.position }}{% endcase %}{% if member.year %} {{ member.year }}{% endif %}</p>
+  <p>{% if member.affiliation contains '博士前期課程' %}Master’s Program in Mechanical Engineering{% elsif member.affiliation contains '機械工学課程' %}Undergraduate Program in Mechanical Engineering{% else %}Department of Mechanical Engineering{% endif %}, Toyohashi University of Technology</p>
+  {% if member.role == 'master-kyugaku' %}<p>On leave</p>{% endif %}
+
+  <div class="tags">
+    {% for tag in member.research_tags %}
+      {% assign clean_tag = tag | strip %}
+      {% if clean_tag != '' %}<span class="tag tech">{{ tag }}</span>{% endif %}
+    {% endfor %}
+  </div>
+
+  {{ content }}
+
+  {% if member.author_key %}
+    {% include member_records_en.html %}
+  {% endif %}
+  {% if member.scholar and member.scholar contains 'XXXX' %}
+  {% elsif member.scholar %}<p><a href="{{ member.scholar }}">Google Scholar</a></p>{% endif %}
+  {% if member.researchmap and member.researchmap contains 'XXXX' %}
+  {% elsif member.researchmap %}<p><a href="{{ member.researchmap }}">researchmap</a></p>{% endif %}
+</div>
