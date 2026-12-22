@@ -1,11 +1,13 @@
 ---
-layout: page
+layout: bibliography_en
 title: Presentations
 lang: en
 permalink: /en/presentations/
 ---
 
-<p>This page lists the same presentations as the Japanese site. Japanese-language presentation records are shown in their original language.</p>
+<p>This page lists the same presentations as the Japanese site, with English titles and venue names. Years, months, and the order within each category follow the original records.</p>
+
+{% include reference_note_en.html %}
 
 {% assign pres = site.data.presentations %}
 
@@ -29,13 +31,7 @@ permalink: /en/presentations/
 <h4>International Presentations</h4>
 <ul>
 {% for pub in internationals %}
-<li class="publication-item">
-  {{ pub.authors }},
-  “{{ pub.title }},”
-  {{ pub.venue }},
-  {% if pub.presentation_type %} ({{ pub.presentation_type }}){% endif %}
-  {{ pub.year }}.
-</li>
+{% include reference_en.html record=pub %}
 {% endfor %}
 </ul>
 {% endif %}
@@ -44,12 +40,7 @@ permalink: /en/presentations/
 <h4>Domestic Conference Presentations</h4>
 <ul>
 {% for pub in domestics %}
-<li class="publication-item">
-  {{ pub.authors }},
-  “{{ pub.title }}”,
-  {{ pub.venue }},
-  {{ pub.year }}.{% if pub.month %}{{ pub.month }}.{% endif %}
-</li>
+{% include reference_en.html record=pub %}
 {% endfor %}
 </ul>
 {% endif %}

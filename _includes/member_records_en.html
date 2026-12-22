@@ -5,7 +5,7 @@
     {% for key in member.author_key %}
       {% assign key_down = key | downcase %}
       {% if authors contains key_down %}
-        <li class="publication-item">{{ pub.authors }}, “{{ pub.title }},” {{ pub.venue }}, {{ pub.year }}.{% if pub.doi %} <a href="{{ pub.doi }}">DOI</a>{% endif %}</li>
+        {% include reference_en.html record=pub %}
         {% break %}
       {% endif %}
     {% endfor %}
@@ -15,7 +15,7 @@
 {% if publications != '' %}
 <section>
   <h2>Publications</h2>
-  <p>Bibliographic details are shown in their original language.</p>
+  {% include reference_note_en.html %}
   <ul>{{ publications }}</ul>
 </section>
 {% endif %}
@@ -29,7 +29,7 @@
       {% for key in member.author_key %}
         {% assign key_down = key | downcase %}
         {% if authors contains key_down %}
-          <li class="publication-item">{{ pres.authors }}, “{{ pres.title }},” {{ pres.venue }}, {{ pres.year }}.{% if pres.month %}{{ pres.month }}.{% endif %}{% if pres.pages %} pp.{{ pres.pages }}.{% endif %}{% if pres.doi %} <a href="{{ pres.doi }}">DOI</a>{% endif %}</li>
+          {% include reference_en.html record=pres %}
           {% break %}
         {% endif %}
       {% endfor %}
@@ -40,7 +40,7 @@
 {% if presentations != '' %}
 <section>
   <h2>Presentations</h2>
-  <p>Presentation records are shown in their original language.</p>
+  {% if publications == '' %}{% include reference_note_en.html %}{% endif %}
   <ul>{{ presentations }}</ul>
 </section>
 {% endif %}

@@ -6,6 +6,9 @@ layout: page
 {% assign profile_name = english_name | default: member.name_ja %}
 
 <p><a href="{{ '/en/members/' | relative_url }}">← Members</a></p>
+<style>
+  .member-profile .publication-item { overflow-wrap: anywhere; }
+</style>
 <div class="member-profile">
   {% capture gallery %}
     {% if member.gallery_count %}

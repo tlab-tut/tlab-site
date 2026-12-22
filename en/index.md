@@ -108,11 +108,11 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <h2>Latest News</h2>
-<p>News articles are currently available in Japanese.</p>
+{% assign news = site.pages | where: "layout", "news_en" | sort: "date" | reverse %}
 <ul>
-  {% for post in site.posts limit:3 %}
+  {% for post in news limit:3 %}
     <li>
-      <a href="{{ post.url | relative_url }}"><span lang="ja">{{ post.title }}</span> <small>(Japanese)</small></a>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       <small>({{ post.date | date: "%Y-%m-%d" }})</small>
     </li>
   {% endfor %}
@@ -121,14 +121,16 @@ document.addEventListener("DOMContentLoaded", () => {
 <details class="news-more">
   <summary>Earlier News</summary>
   <ul class="news-list">
-    {% for post in site.posts offset:3 %}
+    {% for post in news offset:3 %}
       <li>
-        <a href="{{ post.url | relative_url }}"><span lang="ja">{{ post.title }}</span> <small>(Japanese)</small></a>
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
         <small>({{ post.date | date: "%Y-%m-%d" }})</small>
       </li>
     {% endfor %}
   </ul>
 </details>
+
+<p><a href="{{ '/en/news/' | relative_url }}">All News</a></p>
 
 <div style="margin: 1.5rem 0; padding: 1rem; border: 1px solid #ccc; border-radius: 8px;">
   <strong>Industry Collaboration &amp; Technical Consultation</strong><br><br>

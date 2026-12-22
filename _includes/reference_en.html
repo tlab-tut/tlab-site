@@ -1,0 +1,8 @@
+{% assign ref = include.record %}
+<li class="publication-item">
+  {{ ref.authors_en | default: ref.authors | escape }},
+  “{{ ref.title_en | default: ref.title | escape }},”
+  <strong>{{ ref.venue_en | default: ref.venue | escape }}</strong>{% if ref.volume %}, {{ ref.volume | escape }}{% endif %}{% if ref.number %}({{ ref.number | escape }}){% endif %}{% if ref.pages %}, pp. {{ ref.pages | escape }}{% endif %},
+  {{ ref.year }}.{% if ref.month %}{{ ref.month }}.{% endif %}{% if ref.presentation_type == 'oral' %} (Oral){% elsif ref.presentation_type == 'poster' %} (Poster){% endif %}{% if ref.language == 'ja' %} <small>(in Japanese)</small>{% endif %}
+  {% if ref.doi %}<br><span class="doi">DOI: <a href="{{ ref.doi | escape }}">{{ ref.doi | escape }}</a></span>{% endif %}
+</li>
