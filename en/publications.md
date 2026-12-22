@@ -1,8 +1,11 @@
 ---
 layout: page
 title: Publications
+lang: en
 permalink: /en/publications/
 ---
+
+<p>This list currently includes works published in English. The <a href="{{ "/publications/" | relative_url }}" hreflang="ja">Japanese publications page</a> includes the complete list.</p>
 
 {% assign pubs = site.data.publications | where: "language", "en" | sort: "year" | reverse %}
 {% assign years = pubs | map: "year" | uniq %}
@@ -59,7 +62,6 @@ permalink: /en/publications/
 {% endif %}
 
 {% if domestics.size > 0 %}
-### Domestic Conference Papers
 <h4>Domestic Conference Papers</h4>
 <ul class="publication-list domestic">
 {% for pub in domestics %}
