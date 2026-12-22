@@ -234,3 +234,11 @@ PR のコメント欄に、以下のように記載してください：
 > 「feature ブランチ → PR → プレビュー確認」
 > を守れば安全に行えます。
 > main は触らず、本番更新は自動化されています。**
+
+## 英語版の書誌情報・ニュースの更新
+
+- `_data/presentations.yml` の日本語記録には `title_en`、`authors_en`、`venue_en` を追加します。元の `title`、`authors`、`venue`、`language`、年・月・並び順は保持します。
+- 英語の論文・発表一覧と英語の個人ページは `_includes/reference_en.html` を共有します。英訳欄がない場合は原文を表示します。日本語記録の英題・学会名は参考訳として扱い、`in Japanese` と表示します。
+- 著者名は既存の英語論文やメンバー情報の表記を優先します。未確認の読みは推測せず、日本語名を残します。今回追加確認した表記： [Takeshi Yoshida](https://www.iput.ac.jp/osaka/about/faculty_member/takeshi-yoshida/)、[Ryosuke Horio（学位情報）](https://repository.exst.jaxa.jp/dspace/simple-search?query=Horio%2C+Ryosuke)。
+- 日本語ニュースは `_posts/`、英語訳は `en/news/` に置きます。英語記事は `layout: news_en`、原記事への `translation_url`、原稿パスの `source_post`、原記事と同じ日時を設定してください。英語記事を `_posts/` に複製しないことで、日本語ホームのニュース欄への二重掲載を防ぎます。
+- 英語ホームと英語ニュース一覧は `news_en` ページを日時の新しい順に表示します。画像は日本語記事と共有し、英語記事の内部リンクには `/en/` 側のURLを指定します。

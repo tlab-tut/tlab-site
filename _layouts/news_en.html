@@ -1,0 +1,13 @@
+---
+layout: page
+---
+<style>
+  .news-article-en { overflow-wrap: anywhere; }
+  .news-article-en img { max-width: 100%; height: auto; }
+</style>
+<article class="news-article-en">
+  <p><a href="{{ '/en/' | relative_url }}">← Home</a> · <a href="{{ '/en/news/' | relative_url }}">All News</a></p>
+  <h1>{{ page.title | escape }}</h1>
+  <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time></p>
+  {{ content }}
+</article>

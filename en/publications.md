@@ -1,13 +1,15 @@
 ---
-layout: page
+layout: bibliography_en
 title: Publications
 lang: en
 permalink: /en/publications/
 ---
 
-<p>This list currently includes works published in English. The <a href="{{ "/publications/" | relative_url }}" hreflang="ja">Japanese publications page</a> includes the complete list.</p>
+<p>This page contains the same publication records as the Japanese site, grouped by year and publication type. Existing English bibliographic details are retained.</p>
 
-{% assign pubs = site.data.publications | where: "language", "en" | sort: "year" | reverse %}
+{% include reference_note_en.html %}
+
+{% assign pubs = site.data.publications | sort: "year" | reverse %}
 {% assign years = pubs | map: "year" | uniq %}
 
 
@@ -31,15 +33,7 @@ permalink: /en/publications/
 <h4>Journal Papers</h4>
 <ul class="publication-list journal">
 {% for pub in journals %}
-<li class="publication-item">
-  {{ pub.authors }},
-  “{{ pub.title }},”
-  <strong>{{ pub.venue }}</strong>,
-  {% if pub.volume %}{{ pub.volume }}{% endif %}{% if pub.number %}({{ pub.number }}){% endif %}{% if pub.pages %}, pp.{{ pub.pages }}{% endif %}, {{ pub.year }}.
-  {% if pub.doi %}
-  <br><span class="doi">DOI: <a href="{{ pub.doi }}">{{ pub.doi }}</a></span>
-  {% endif %}
-</li>
+{% include reference_en.html record=pub %}
 {% endfor %}
 </ul>
 {% endif %}
@@ -48,15 +42,7 @@ permalink: /en/publications/
 <h4>International Conference Papers</h4>
 <ul class="publication-list international">
 {% for pub in internationals %}
-<li class="publication-item">
-  {{ pub.authors }},
-  “{{ pub.title }},”
-  <strong>{{ pub.venue }}</strong>,
-  {% if pub.volume %}{{ pub.volume }}{% endif %}{% if pub.number %}({{ pub.number }}){% endif %}{% if pub.pages %}, pp.{{ pub.pages }}{% endif %}, {{ pub.year }}.
-  {% if pub.doi %}
-  <br><span class="doi">DOI: <a href="{{ pub.doi }}">{{ pub.doi }}</a></span>
-  {% endif %}
-</li>
+{% include reference_en.html record=pub %}
 {% endfor %}
 </ul>
 {% endif %}
@@ -65,15 +51,7 @@ permalink: /en/publications/
 <h4>Domestic Conference Papers</h4>
 <ul class="publication-list domestic">
 {% for pub in domestics %}
-<li class="publication-item">
-  {{ pub.authors }},
-  “{{ pub.title }},”
-  <strong>{{ pub.venue }}</strong>,
-  {% if pub.volume %}{{ pub.volume }}{% endif %}{% if pub.number %}({{ pub.number }}){% endif %}{% if pub.pages %}, pp.{{ pub.pages }}{% endif %}, {{ pub.year }}.
-  {% if pub.doi %}
-  <br><span class="doi">DOI: <a href="{{ pub.doi }}">{{ pub.doi }}</a></span>
-  {% endif %}
-</li>
+{% include reference_en.html record=pub %}
 {% endfor %}
 </ul>
 {% endif %}
