@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: research_en
 title: Agritech AMR
 show_title: false
 permalink: /en/research/agritech_amr/

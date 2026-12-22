@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: research_en
 title: Map Generation
 show_title: false
 permalink: /en/research/map_generation/

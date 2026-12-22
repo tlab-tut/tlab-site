@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: research_en
 title: Factory AMR
 show_title: false
 permalink: /en/research/factory_amr/

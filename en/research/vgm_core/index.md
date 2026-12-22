@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: research_en
 title: VGM Core
 show_title: false
 permalink: /en/research/vgm_core/

@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: research_en
 title: Multi-AMR Coordination
 show_title: false
 permalink: /en/research/multi_amr/

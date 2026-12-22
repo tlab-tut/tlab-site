@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: research_en
 title: Autonomy
 show_title: false
 permalink: /en/research/autonomy/
